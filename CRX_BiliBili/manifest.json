@@ -1,0 +1,28 @@
+{
+    "name": "BiliBili Extension",
+    "description": "Made A 209",
+    "version": "1.0",
+    "manifest_version": 3,
+    "permissions": [
+        "tabs",
+        "activeTab",
+        "scripting",
+        "clipboardWrite",
+        "offscreen"
+    ],
+    "background": {
+        "service_worker": "./background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://www.bilibili.com/video/*",
+                "*://space.bilibili.com/*"
+            ],
+            "js": [
+                "./content.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ]
+}
